@@ -19,7 +19,7 @@ Another useful feature that `with-routes!` provides is to allow you to declare b
 	 (is (= "world" (->> (client/get (str uri "/something")) :body :hello)))))
 ```
 
-but since you can also declare bindings form the macro you can also do like this:
+but since you can also declare bindings from the macro you can also do like this:
 
 ```clojure
 (with-routes! [body (json/generate-string {:hello "world"})]
