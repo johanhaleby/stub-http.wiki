@@ -1,1 +1,3 @@
-1. [with-routes!](withroutes)
+Table of contents
+
+1. [with-routes!](with-routes-macro)
