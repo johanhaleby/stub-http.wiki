@@ -66,7 +66,31 @@ The request specification (the key in the route map) can be created in three dif
    ```
 
    This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options will be available in the future.
-  1. **Function**
+1. **Function**
+   
+   This is the most advanced option and allows you to determine a match based on the actual request by providing a function that returns true or false on match: 
 
-    hej
+   ```clojure
+   (fn [request] <true or false>)
+   ```
   
+   The request schema looks like this:
+
+   ```clojure
+   {:method       <keyword of http method, for example :get :post etc>
+    :headers      <map> 
+    :content-type <the content-type header>
+    :path         <the uri path>
+    :request-line <the request line (currently HTTP/1.1 is always added)
+    :body         <the request body>
+    :query-params <map>
+   ```
+
+   For example:
+   
+   ```clojure
+   (fn [request]
+       (starts-with? (:path request) "/my-resource"))
+   ```
+
+#### Response Specification
