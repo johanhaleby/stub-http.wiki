@@ -55,7 +55,7 @@ The request specification (the key in the route map) can be created in three dif
    
    ```clojure
    {:path <string>
-    :method <any of: :get :post :put :delete etc>
+    :method <any of :get :post :put :delete etc>
     :query-params { :query-param-name <value> }}     
    ```
 
