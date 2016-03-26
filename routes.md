@@ -89,8 +89,8 @@ The request specification (the key in the route map) can be created in three dif
    For example:
    
    ```clojure
-   (fn [request]
-       (starts-with? (:path request) "/my-resource"))
+   { (fn [request]
+       (starts-with? (:path request) "/my-resource")) { ... }}
    ```
 
 #### Response Specification
