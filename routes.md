@@ -1,3 +1,5 @@
+#### Definitions
+
 In order to stub HTTP endpoints you must conform to the route schema. Here's an example:
 
 ```clojure
@@ -13,6 +15,8 @@ The key in this map is the *request specification* and the value is the *respons
         "/something-else" {:status 201 } }
       (client/get ...))
 ```
+
+#### Function
 
 As an alternative to explicitly declaring the route map (that consists of one to many routes) you can provide it from a function that takes a `server` instance as a parameter. This is useful if you need access to some data from the `server` in order to build up your routes. For example:
 
