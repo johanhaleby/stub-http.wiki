@@ -10,7 +10,7 @@ This will start the stub server on a free port (available via `port`). The serve
 
 #### Bindings
 
-Another useful feature that `with-routes!` provides is to allow you to declare bindings. This is useful to make the code more compact and avoid an additional `let` statement. For example let's say you're reading a response from a file or serializing a map to a JSON string that you want to return as the response body. One way would be to do like this:
+Another useful feature of `with-routes!` is the ability to declare bindings. This makes the code more compact and may avoid an additional `let` statement. For example let's say you're serializing a map to a JSON string that you want to return as the response body. One way would be to do like this:
 
 ```clojure
 (let [body (json/generate-string {:hello "world"})]
@@ -19,10 +19,12 @@ Another useful feature that `with-routes!` provides is to allow you to declare b
 	 (is (= "world" (->> (client/get (str uri "/something")) :body :hello)))))
 ```
 
-but since you can also declare bindings from the macro you can also do like this:
+but since `with-routes!` also allows you to declare bindings you can do like this:
 
 ```clojure
 (with-routes! [body (json/generate-string {:hello "world"})]
 	  {"/something" {:status 200 :content-type "text/plan" :body body }}
 	  (is (= "world" (->> (client/get (str uri "/something")) :body :hello))))
 ```
+
+which is less verbose.
