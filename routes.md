@@ -66,4 +66,7 @@ The request specification (the key in the route map) can be created in three dif
    ```
 
    This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options will be available in the future.
+  1. **Function**
+
+    hej
   
