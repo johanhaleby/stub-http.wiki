@@ -5,7 +5,7 @@ In order to stub HTTP endpoints you must conform to the route schema. Here's an 
   "/something-else" {:status 201 } }
 ```
 
-The key in this map is the *request specification* and the value is the *response specification*. The combination of key and value (i.e. request- *and* response specification) is called a *route*. You supply this *route map* to the [with-routes!](with-routes-macro) or the `start!` function. 
+The key in this map is the *request specification* and the value is the *response specification*. The combination of key and value (i.e. request- *and* response specification) is called a *route*. You supply this *route map* to the [with-routes!](with-routes-macro) macro or the `start!` function. 
 
 As an alternative to explicitly declaring the route map (that consists of one to many routes) you can provide it from a function that takes a `server` instance as a parameter. This is useful if you need access to some data from the `server` in order to build up your routes. For example:
 
