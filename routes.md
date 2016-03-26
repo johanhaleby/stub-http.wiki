@@ -42,4 +42,11 @@ The request specification (the key in the route map) can be created in three dif
 
 1. **Path only**
    
-   This way
+   This allows you to match a path in the request. For example:
+
+   ```clojure
+   { "/something" { ... } }
+   ```
+   
+   This will match requests (regardless of http method) whose path is equal to "/something". For example it'll match the URI `http://localhost:8083/something` but not `http://localhost:8083/something2`.
+1. **Map**
