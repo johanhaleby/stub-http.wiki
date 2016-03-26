@@ -1,4 +1,4 @@
-In order to stub HTTP responses you must conform to the route schema outlined by Stub Http. Here's an example:
+In order to stub HTTP endpoints you must conform to the route schema outlined by Stub Http. Here's an example:
 
 ```clojure
 { "/something" {:status 200 :body "hello"}
