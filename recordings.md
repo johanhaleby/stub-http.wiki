@@ -54,11 +54,12 @@ The `server` record contains two convenience functions that you can use to get t
 ```clojure
 (ns stub-http.manual-close-test
   (:require [stub-http.core :refer :all]
+            [clojure.test :refer :all]
             [clj-http.lite.client :as client]))
 
 (with-open [server (start! { "/something" {:status 200 :content-type "text/plain" :body "body"}})]
     (client/get ...)
     (let [responses (recorded-responses server)]
          ; Now do something with the responses, for example count them      
-         (count responses)
+         (is (= 1 (count responses)))))
 ```
