@@ -24,4 +24,8 @@ which is less verbose.
 
 #### Settings
 
-The `start!` functions also allows you to define additional settings
+The `start!` functions also allows you to define additional settings. Currently it allows you to specify an explicit port like this:
+
+```clojure
+(start! {:port 8087} {"/something" {:status 200 :content-type "text/plan" :body "hello" }})
+```
