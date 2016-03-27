@@ -65,7 +65,7 @@ The request specification (the key in the route map) can be created in three dif
    {{:path "/x" :method :get :query-params { :q "query" }} {...} }
    ```
 
-   This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options will be available in the future.
+   This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options might be available in the future.
 1. **Function**
    
    This is the most advanced option and allows you to determine a match based on the actual request by providing a function that returns true or false on match: 
@@ -102,15 +102,31 @@ The response specification (the value in the route map) can be created in two di
    The response can be generated from a response specification defined as a map. The schema is defined as this: 
    
    ```clojure
-   {:path <string>
-    :method <any of :get :post :put :delete etc>
-    :query-params { :query-param-name <value> }}     
+   {:status <the status code as Int>
+    :headers <map of name-value pairs>
+    :content-type <shortcut for setting the "content-type" header>
+    :body <The body as string>
    ```
 
    For example:
   
    ```clojure
-   {{:path "/x" :method :get :query-params { :q "query" }} {...} }
+   {{...} {:status 200 :content-type "text/plain" :body "Hello world"}  }
    ```
 
-   This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options will be available in the future.
+   The response generated from this specification should be self explanatory.
+1. **Function**
+   
+   This allows you generate a response based on the request as outlined in section 3 [here](#request-specification) by providing a function:
+
+   ```clojure
+   (fn [request] <response specification>)
+   ```
+
+   For example:
+
+   ```clojure
+   {{...} (fn [request] {:status 200 :content-type "text/plain" :body "Hello " (->> request :headers :name)})  }
+   ```
+  
+   Given that the name header is defined as `NAME: John` this will generated a response with body "Hello John"
