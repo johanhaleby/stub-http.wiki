@@ -95,4 +95,22 @@ The request specification (the key in the route map) can be created in three dif
 
 #### Response Specification
 
-   TODO
+The response specification (the value in the route map) can be created in two different ways:
+
+1. **Map**
+   
+   The response can be generated from a response specification defined as a map. The schema is defined as this: 
+   
+   ```clojure
+   {:path <string>
+    :method <any of :get :post :put :delete etc>
+    :query-params { :query-param-name <value> }}     
+   ```
+
+   For example:
+  
+   ```clojure
+   {{:path "/x" :method :get :query-params { :q "query" }} {...} }
+   ```
+
+   This will match a `GET` request with path equal to `/x` that has a query parameter `q=query`. For example `http://localhost:8083/x?q=query`. More routing options will be available in the future.
