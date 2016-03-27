@@ -120,7 +120,7 @@ The response specification (the value in the route map) can be created in two di
    {:status <the status code as Int>
     :headers <map of name-value pairs>
     :content-type <shortcut for setting the "content-type" header>
-    :body <The body as string>
+    :body <The body as string>}
    ```
 
    For example:
