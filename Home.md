@@ -1,4 +1,4 @@
 #### Documentation
 
-1. [with-routes!](with-routes-macro) macro
-2. Defining [routes](routes)
+1. [with-routes! macro](with-routes-macro)
+2. [Defining routes](routes)
