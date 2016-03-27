@@ -11,6 +11,19 @@
 
 This will start the stub server on a free port and return the "server" record/instance. Note that if you use the `start!` function like this you need to stop it manually.
 
+The `server` schema is defined like this:
+
+```clojure
+{:uri <string> 
+ :port <int> 
+ :nano-server <instance of fi.iki.elonen.NanoHTTPD> 
+ :routes {:request-spec-fn  <function that takes a request (map) that returns true/false whether this spec matches the request>
+          :request-spec     <the request specification map>
+          :response-spec-fn <function that takes a request (map) and return the response-spec>
+          :response-spec    <the response specification map>
+          :recordings       <vector of recordings>}}
+```
+
 #### with-open support
 
 The `server` record implements [Closable](https://docs.oracle.com/javase/8/docs/api/java/io/Closeable.html) which means that you can use the [with-open](https://clojuredocs.org/clojure.core/with-open) macro in Clojure to automatically having it closed. The previous example could thus be written as:
