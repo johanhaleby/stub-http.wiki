@@ -1,4 +1,4 @@
-Stub HTTP records all requests matching a specific response specification in an atom. You can get this atom from the `server` instance. For example:
+Stub HTTP records all requests matching a specific response specification in an atom. You can get this atom from the `server` instance using `:routes`. For example:
 
 ```clojure
 (ns stub-http.manual-close-test
@@ -9,3 +9,6 @@ Stub HTTP records all requests matching a specific response specification in an 
     (client/get ...)
 	(:routes server))
 ```
+
+`routes` has the following schema:
+
