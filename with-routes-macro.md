@@ -1,4 +1,4 @@
-`with-routes!` (found in `stub-http.core`) is a macro that is useful if you don't need to reuse the "server" instance returned by `start!`. You can pass both bindings and routes to the macro. The macro expose three bindings to the body of the macro: `uri`, `port` and `server`. In its simplest form it can be used by only specifying a route:
+`with-routes!` (found in `stub-http.core`) is a macro that is useful if you don't need to reuse the "server" instance returned by [start!](start! function). You can pass both bindings and routes to the macro. The macro expose three bindings to the body of the macro: `uri`, `port` and `server`. In its simplest form it can be used by only specifying a route:
 
 ```clojure
 (with-routes!
