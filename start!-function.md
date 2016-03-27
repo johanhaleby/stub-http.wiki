@@ -20,8 +20,8 @@ The `server` record implements [Closable](https://docs.oracle.com/javase/8/docs/
            (is (= "hello" (:body (client/get (str uri "/something"))))))
 ```
 
-which is less verbose
+which is less verbose.
 
 #### Settings
 
- 
+The `start!` functions also allows you to define additional settings
