@@ -23,7 +23,7 @@ Stub HTTP records all requests matching a specific response specification in an 
 So to get all recordings do something like this: 
 
 ```clojure
-(mapcat :recordings (->> server deref :routes))
+(mapcat :recordings (->> server :routes deref))
 ```
 
 Each "recording" is a map with two keys, `:request` and `:response` that matches a specific route:
