@@ -109,7 +109,7 @@ The request specification (the key in the route map) can be created in four diff
    ```
 1. **Keyword**
 
-   There's only one valid keyword and that's the `:default` keyword. A `:default` route can be used to define a "catch all" response. For example you may wish to return status code of 500 and body "Invalid Route" for every non matching request instead of having an exception being throw. This can be achieved like this:
+   There's only one valid keyword and that's the `:default` keyword. A `:default` route can be used to define a "catch all" response. For example you may wish to return status code 500 and body "Invalid Route" for every non matching request instead of having an exception being throw. This can be achieved like this:
 
   ```clojure
   { "/something" {:status 200 :body "hello"}
