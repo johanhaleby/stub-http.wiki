@@ -26,11 +26,11 @@ So to get the recordings do something like this:
 (->> server :routes :recordings)
 ```
 
-Each "recording" is a map with two keys, `:request` and `:response`:
+Each "recording" is a map with two keys, `:request` and `:response` that matches a specific route:
 
 ```clojure
 {:request <request>
- :response [<response1>, ...] }
+ :response <response> }
 ```
 
 The request has the following schema:
