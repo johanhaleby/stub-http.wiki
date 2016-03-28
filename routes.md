@@ -53,7 +53,7 @@ For more information on recordings refer to [this](recordings) wiki page.
 
 #### Request Specification
 
-The request specification (the key in the route map) can be created in three different ways:
+The request specification (the key in the route map) can be created in four different ways:
 
 1. **Path only**
    
@@ -107,6 +107,14 @@ The request specification (the key in the route map) can be created in three dif
    { (fn [request]
        (clojure.string/starts-with? (:path request) "/my-resource")) { ... }}
    ```
+1. **Keyword**
+
+   There's only one valid keyword and that's the `:default` keyword. A `:default` route can be used to define a "catch all" response. For example you may wish to return status code of 500 and body "Invalid Route" for every non matching request instead of having an exception being throw. This can be achieved like this:
+
+  ```clojure
+  { "/something" {:status 200 :body "hello"}
+    :default {:status 500 :body "Invalid Route" } }
+  ```
 
 #### Response Specification
 
