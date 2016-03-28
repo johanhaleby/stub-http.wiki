@@ -116,6 +116,8 @@ The request specification (the key in the route map) can be created in four diff
     :default {:status 500 :body "Invalid Route" } }
   ```
 
+  Now any request made to a resource not matching "/something" will return status code 500 with body "Invalid Route".
+
 #### Response Specification
 
 The response specification (the value in the route map) can be created in two different ways:
