@@ -13,17 +13,17 @@ Stub HTTP records all requests matching a specific response specification in an 
 `routes` has the following schema:
 
 ```clojure
-{:request-spec-fn  <function that takes a request (map) that returns true/false whether this spec matches the request>
+[{:request-spec-fn  <function that takes a request (map) that returns true/false whether this spec matches the request>
  :request-spec     <the request specification map>
  :response-spec-fn <function that takes a request (map) and return the response-spec>
  :response-spec    <the response specification map>
- :recordings       <vector of recordings>}}
+ :recordings       <vector of recordings>}}, ...]
 ```
 
-So to get the recordings do something like this: 
+So to get all recordings do something like this: 
 
 ```clojure
-(->> server :routes :recordings)
+(mapcat :recordings (:routes server))
 ```
 
 Each "recording" is a map with two keys, `:request` and `:response` that matches a specific route:
