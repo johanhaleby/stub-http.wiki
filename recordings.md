@@ -6,7 +6,7 @@ Stub HTTP records all requests matching a specific response specification in an 
             [clj-http.lite.client :as client]))
 
 (with-open [server (start! { "/something" {:status 200 :content-type "text/plain" :body "body"}})]
-    (client/get ...)
+    (client/get ,,,)
     (:routes server))
 ```
 
