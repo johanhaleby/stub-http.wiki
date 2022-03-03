@@ -86,7 +86,7 @@ The request specification (the key in the route map) can be created in four diff
    This is the most advanced option and allows you to determine a match based on the actual request by providing a function that returns true or false on match: 
 
    ```clojure
-   (fn [request] <true or false>)
+   (fn [request] <truthy or false>)
    ```
   
    The request schema looks like this:
